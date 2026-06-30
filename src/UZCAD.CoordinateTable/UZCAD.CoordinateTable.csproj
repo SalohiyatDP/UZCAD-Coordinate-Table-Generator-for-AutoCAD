@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    UZCAD Coordinate Table Generator for AutoCAD
+    ============================================
+    AutoCAD .NET (managed) plagini. .NET Framework 4.8 ga mo'ljallangan,
+    chunki AutoCAD'ning managed API'si (acmgd / acdbmgd / accoremgd)
+    .NET Framework bilan ishlaydi.
+
+    MUHIM: AutoCAD.NET NuGet paketi versiyasini O'ZINGIZNING AutoCAD
+    versiyangizga moslang. Versiyalar taxminan quyidagicha:
+      AutoCAD 2025 -> 25.x
+      AutoCAD 2024 -> 24.x
+      AutoCAD 2023 -> 24.x (24.3.x)
+      AutoCAD 2022 -> 24.x
+      AutoCAD 2021 -> 24.x
+      AutoCAD 2020 -> 23.x
+    Build qilishdan oldin Visual Studio'da NuGet orqali to'g'ri versiyani
+    o'rnating.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>UZCAD.CoordinateTable</RootNamespace>
+    <AssemblyName>UZCAD.CoordinateTable</AssemblyName>
+    <Company>UZCAD Tools</Company>
+    <Product>UZCAD Coordinate Table Generator</Product>
+    <Version>1.0.0</Version>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <!-- AutoCAD plaginlari uchun debug paytida AutoCAD DLL'lari output'ga
+         ko'chirilmasligi kerak (AutoCAD ularni o'zi yuklaydi). -->
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--
+      AutoCAD managed API. ExcludeAssets=runtime -> DLL'lar output papkaga
+      ko'chirilmaydi (AutoCAD jarayoni ularni o'zi ta'minlaydi).
+    -->
+    <PackageReference Include="AutoCAD.NET" Version="24.3.0">
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+</Project>
